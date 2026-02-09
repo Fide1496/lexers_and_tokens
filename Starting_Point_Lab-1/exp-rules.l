@@ -58,6 +58,7 @@ QUOTE  ["]
  /* TODO: Increment line_number whenever there is a newline character */
 \n              { line_number++; }
 
+
  /* TODO: Add rule for Date */
 {YEAR}\/{MONTH_DAY}\/[ \t]*{MONTH_DAY}        { return DATE; }
 
@@ -65,7 +66,7 @@ QUOTE  ["]
 [Uu]nknown      { return UNKNOWN_VALUE; }
 
  /* TODO: Add rule for "Missing" → MISSING */
-Missing       { return MISSING; }
+[Mm]issing       { return MISSING; }
 
  /* TODO: Add rules for Case Status (Laboratory-confirmed, Probable) */
 [Ll]aboratory-[Cc]onfirmed[ ][Cc]ase   { return LABORATORY; }
@@ -77,27 +78,17 @@ Missing       { return MISSING; }
 [Oo]ther            { return OTHER; }
 
  /* TODO: Add rules for Age buckets (0-9 Years ... 80+ Years) */
- 0[ \t]*-[ \t]*9[ \t]+[Yy]ears      { return AGE_0X; }
- 10[ \t]*-[ \t]*19[ \t]+[Yy]ears     { return AGE_1X; }
-  20[ \t]*-[ \t]*39[ \t]+Years     { return AGE_2X; }
-  40[ \t]*-[ \t]*49[ \t]+Years     { return AGE_4X; }
-  50[ \t]*-[ \t]*59[ \t]+Years     { return AGE_5X; }
+  0[ \t]*-[ \t]*9[ \t]+[Yy]ears      { return AGE_0X; }
+  10[ \t]*-[ \t]*19[ \t]+[Yy]ears     { return AGE_1X; }
+  20[ \t]*-[ \t]*39[ \t]+[Yy]ears     { return AGE_2X; }
+  40[ \t]*-[ \t]*49[ \t]+[Yy]ears     { return AGE_4X; }
+  50[ \t]*-[ \t]*59[ \t]+[Yy]ears     { return AGE_5X; }
   60[ \t]*-[ \t]*69[ \t]+[Yy]ears     { return AGE_6X; }
   70[ \t]*-[ \t]*79[ \t]+[Yy]ears     { return AGE_7X; }
   80[ \t]*\+[ \t]+[Yy]ears      { return AGE_8X; }
 
 
  /* TODO: Add rules for quoted ethnicity/race phrases */
-
- /*=====================================================================
-"\"[Ww]hite, Non-Hispanic\""           { return WHITE; }
-"\"Black, Non-Hispanic\""           { return BLACK; }
-"\"Multiple/Other, Non-Hispanic\""  { return MULTIPLE_OTHER; }
-"\"Asian, Non-Hispanic\""           { return ASIAN; }
-"\"Other\""                         { return OTHER; }
-"\"Hispanic/Latino\""               { return HISPANIC; }
-
- =====================================================================*/
 
 \"[Ww]hite,[ ]Non-Hispanic\"           { return WHITE; }
 \"[Bb]lack,[ ]Non-Hispanic\"           { return BLACK; }
